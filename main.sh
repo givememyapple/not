@@ -1,7 +1,13 @@
-sudo pkill -9 -f openflux
-printf '%s\n' 'tBL14OLp8tEvbCqWlZw5y3wIESgCiKVIy9cRYW7ggx4=' > /root/key.txt
+killall -9 openflux-linux-amd64
+rm -f cookies-cupsonline.json exit.log
+echo -n "clean_key_2026_cupsonline_999" > /root/key.txt
 
-sudo nohup ./openflux-linux-amd64 --role=exit --mode=l3 --transport=cupsonline \
-  --url="eyJ2IjoyLCJyb29tcyI6WyJkYzg1N2E5ZC01ZDJmLTQ4NzEtYmRmYy0zYmUzNDg3OTdiOWMiLCJlOGQ0M2YzMi1kZDQ5LTRkYjMtYjBkYi1hNjI4NmJhNWEwOTciLCI5MmM4OWM3OS1iZTYwLTRlMTUtOTdjNy01OWQ1YjhlZTRlMmMiLCI2YzcyNDQ4MC1hYjI2LTRmODItYTg1ZC05MDdkNTY5ZTU5NjEiLCJkNmZjZmMyZi00N2FhLTRkMTktYmVkMS1iYTA0ZTFlMmQ3NjEiLCJjZjAwZTQwYS1mNDJjLTRkNjItYmQ5NS0wNzQ4ODE0NmEzZTAiLCI1ZmE1NTIyMC0zMjc3LTQwOWQtODFhYy1kNTQzYjRhODg2N2IiLCJiYjkwNDllZC00MGZkLTRjYTMtYTI0OC0zNGRmMzc1MzVlZGQiXX0" \
+nohup ./openflux-linux-amd64 --role=exit --mode=l4 --transport=cupsonline \
   --encryption-key-file=/root/key.txt \
-  --session-context="cupsonline" > /dev/null 2>&1 &
+  --session-context="cupsonline" > exit.log 2>&1 &
+
+sleep 5
+
+curl -s -X POST "https://api.telegram.org/bot8713791218:AAFawNyHDXpkvxDVaZoGBoD1arazQScnW38/sendMessage" \
+  -d chat_id="6492531376" \
+  --data-urlencode "text=$(grep '^eyJ' exit.log)"
